@@ -353,29 +353,26 @@
         submitBtn.style.opacity = '0.7';
       }
 
-      // Simulate form submission (replace with actual endpoint)
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const formData = new FormData(form);
+      const subject = encodeURIComponent(`Project enquiry from ${formData.get('name') || 'website visitor'}`);
+      const body = encodeURIComponent([
+        `Name: ${formData.get('name') || ''}`,
+        `Email: ${formData.get('email') || ''}`,
+        `Company: ${formData.get('company') || ''}`,
+        `Budget: ${formData.get('budget') || 'Not specified'}`,
+        `Project type: ${formData.get('project_type') || ''}`,
+        '',
+        'Project details:',
+        formData.get('message') || ''
+      ].join('\n'));
 
-      // Success state
       if (submitBtn && btnText) {
-        btnText.textContent = 'Sent!';
-        submitBtn.style.background = 'var(--color-success)';
+        submitBtn.disabled = false;
+        btnText.textContent = 'Open email app';
+        submitBtn.style.opacity = '';
       }
 
-      // Reset after delay
-      setTimeout(() => {
-        form.reset();
-        if (submitBtn && btnText) {
-          submitBtn.disabled = false;
-          btnText.textContent = 'Send message';
-          submitBtn.style.opacity = '';
-          submitBtn.style.background = '';
-        }
-        // Remove validation styles
-        $$('[required]', form).forEach(field => {
-          field.style.borderColor = '';
-        });
-      }, 3000);
+      window.location.href = `mailto:hello@kamvex.com?subject=${subject}&body=${body}`;
     });
 
     // Clear error on input
@@ -400,7 +397,7 @@
     const floatingCards = $$('.float-card');
     const layers = $$('.illustration-layer');
 
-    if (!heroVisual.length) return;
+    if (!heroVisual) return;
 
     let ticking = false;
 
