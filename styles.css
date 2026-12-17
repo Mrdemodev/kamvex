@@ -82,6 +82,13 @@ button,input,textarea{font:inherit}
 .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .proof-grid p{margin:0}.proof-grid p:first-child{font-family:"Manrope";font-size:24px}.proof-grid p:last-child{color:#bdc6d5}
 
+.trust-strip{background:#f7f8fa;border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-grid>div{padding:26px 24px;border-right:1px solid var(--line)}
+.trust-grid>div:first-child{padding-left:0}.trust-grid>div:last-child{border-right:0}
+.trust-grid strong,.trust-grid span{display:block}
+.trust-grid strong{font-family:"Manrope";font-size:15px}.trust-grid span{color:var(--muted);font-size:12px;margin-top:3px}
+
 .section{padding:120px 0}
 .section-heading{max-width:760px;margin-bottom:58px}
 .section-heading h2,.process-intro h2,.company-copy h2,.faq-layout h2,.contact h2{font-family:"Manrope";font-size:clamp(40px,5vw,58px);line-height:1.02;letter-spacing:-.04em;margin:16px 0 20px}
@@ -166,8 +173,9 @@ button,input,textarea{font:inherit}
 .project-form{background:white;border-radius:14px;padding:38px;box-shadow:0 18px 50px rgba(11,18,32,.08)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .project-form label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700;margin-bottom:18px}
-.project-form input,.project-form textarea{width:100%;border:0;border-bottom:1px solid #ccd4de;padding:9px 0;resize:vertical;outline:none;background:white}
-.project-form input:focus,.project-form textarea:focus{border-bottom-color:var(--green-dark)}
+.project-form input,.project-form textarea,.project-form select{width:100%;border:0;border-bottom:1px solid #ccd4de;padding:9px 0;resize:vertical;outline:none;background:white}
+.project-form select{border-radius:0}
+.project-form input:focus,.project-form textarea:focus,.project-form select:focus{border-bottom-color:var(--green-dark)}
 .project-form .button{margin-top:8px}.form-note{font-size:12px;color:var(--muted);margin:12px 0 0}
 
 .footer{background:#070d18;color:white;padding:48px 0 24px}
@@ -195,6 +203,7 @@ button,input,textarea{font:inherit}
   .hero-product{max-width:620px;width:100%}.product-status{right:10px}
   .hero-footer{height:auto;padding:24px 0;gap:20px}.capability-list{gap:14px;flex-wrap:wrap}
   .proof-grid{grid-template-columns:1fr;gap:16px}
+  .trust-grid{grid-template-columns:1fr 1fr}.trust-grid>div{border-bottom:1px solid var(--line)}.trust-grid>div:first-child{padding-left:24px}
   .service-grid{grid-template-columns:1fr}.service-card{border-right:0;border-bottom:1px solid var(--line);min-height:auto}.service-card:last-child{border-bottom:0}
   .section-heading.split{grid-template-columns:1fr}.section-heading.split>p{justify-self:start}
   .process-layout,.company-layout,.faq-layout,.contact-layout{grid-template-columns:1fr}
@@ -215,6 +224,7 @@ button,input,textarea{font:inherit}
   .product-status{bottom:-20px;right:8px}
   .hero-footer{align-items:flex-start;flex-direction:column}.capability-list{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .proof-grid p:first-child{font-size:21px}
+  .trust-grid{grid-template-columns:1fr}.trust-grid>div{padding:18px 0;border-right:0}.trust-grid>div:first-child{padding-left:0}
   .section{padding:76px 0}.section-heading{margin-bottom:38px}.section-heading h2,.process-intro h2,.company-copy h2,.faq-layout h2,.contact h2{font-size:39px}
   .service-card{padding:30px 8px}
   .project-art,.project-large .project-art{height:280px}.dashboard-mini{width:82%;padding:18px}.dashboard-mini div{height:85px}.project-copy{gap:12px}.project-copy h3{font-size:19px}.project-copy>span{display:none}
