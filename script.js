@@ -61,4 +61,67 @@
   window.addEventListener('resize', () => {
     if (window.innerWidth > 860) closeMenu();
   });
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pointerX = 72;
+  let pointerY = 28;
+  let baseHue = 18;
+
+  const savedHue = (() => {
+    try {
+      return window.localStorage.getItem('kamvex-accent-hue');
+    } catch {
+      return null;
+    }
+  })();
+
+  if (savedHue !== null && document.querySelector(`.color-choice[data-hue="${savedHue}"]`)) {
+    baseHue = Number(savedHue);
+  }
+
+  const setSelectedColor = hue => {
+    baseHue = Number(hue);
+    document.querySelectorAll('.color-choice').forEach(choice => {
+      const active = choice.dataset.hue === String(baseHue);
+      choice.classList.toggle('is-active', active);
+      choice.setAttribute('aria-pressed', String(active));
+    });
+    const selected = document.querySelector(`.color-choice[data-hue="${baseHue}"]`);
+    const name = document.querySelector('.color-name');
+    if (selected && name) name.textContent = selected.dataset.name;
+  };
+
+  setSelectedColor(baseHue);
+  document.querySelectorAll('.color-choice').forEach(choice => {
+    choice.addEventListener('click', () => {
+      setSelectedColor(choice.dataset.hue);
+      try {
+        window.localStorage.setItem('kamvex-accent-hue', String(baseHue));
+      } catch {}
+      updateDynamicColors();
+    });
+  });
+
+  const updateDynamicColors = () => {
+    const scrollProgress = window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const scrollInfluence = (scrollProgress - 0.5) * 18;
+    const pointerInfluence = ((pointerX / window.innerWidth) - 0.5) * 12;
+    root.style.setProperty('--accent-hue', String(Math.round(baseHue + scrollInfluence + pointerInfluence)));
+  };
+
+  if (!reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      root.style.setProperty('--pointer-x', `${(pointerX / window.innerWidth) * 100}%`);
+      root.style.setProperty('--pointer-y', `${(pointerY / window.innerHeight) * 100}%`);
+      updateDynamicColors();
+    }, { passive: true });
+  }
+
+  if (!reducedMotion.matches) {
+    window.addEventListener('scroll', updateDynamicColors, { passive: true });
+  }
+  updateDynamicColors();
 })();
